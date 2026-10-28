@@ -16,11 +16,15 @@ def _far(f):      # subject far from camera: fewer pixels on the face
     return cv2.resize(f, None, fx=0.3, fy=0.3, interpolation=cv2.INTER_AREA)
 
 
+def _very_far(f):  # subject very far: face only a few pixels wide
+    return cv2.resize(f, None, fx=0.15, fy=0.15, interpolation=cv2.INTER_AREA)
+
+
 def _blur(f):     # motion / focus blur
     return cv2.GaussianBlur(f, (9, 9), 0)
 
 
-SIM_CONDITIONS = {"dim": _dim, "far": _far, "blur": _blur}
+SIM_CONDITIONS = {"dim": _dim, "far": _far, "very_far": _very_far, "blur": _blur}
 
 
 class FaceEngine:
@@ -39,6 +43,17 @@ class FaceEngine:
     def embed(self, img, row):
         f = self.rec.feature(self.rec.alignCrop(img, row)).flatten()
         return f / np.linalg.norm(f)
+
+    def analyse(self, img):
+        """Largest face -> dict(emb, n_faces, yaw, face_w) or None.
+        yaw is a head-turn proxy: horizontal nose offset from the eye midpoint / eye distance (0 = frontal)."""
+        f = self.detect(img)
+        if len(f) == 0:
+            return None
+        b = f[np.argmax(f[:, 2] * f[:, 3])]
+        re, le, nose = b[4:6], b[6:8], b[8:10]
+        yaw = float((nose[0] - (re[0] + le[0]) / 2) / max(abs(le[0] - re[0]), 1e-6))
+        return dict(emb=self.embed(img, b), n_faces=len(f), yaw=yaw, face_w=int(b[2]))
 
     def embedding(self, img):
         """Embedding of the largest face, or (None, 0 faces)."""
@@ -78,9 +93,12 @@ class FaceEngine:
                     frame = cv2.resize(frame, None, fx=s, fy=s)
                 for cname, fn in conditions.items():
                     img = fn(frame) if fn else frame
-                    e, n = self.embedding(img)
+                    a = self.analyse(img)
                     recs.append(dict(person=person, condition=cname, source=source, frame=i,
-                                     detected=e is not None, n_faces=n, emb=e))
+                                     detected=a is not None, n_faces=a["n_faces"] if a else 0,
+                                     emb=a["emb"] if a else None,
+                                     yaw=a["yaw"] if a else float("nan"),
+                                     face_w=a["face_w"] if a else 0))
             i += 1
         cap.release()
         return recs
