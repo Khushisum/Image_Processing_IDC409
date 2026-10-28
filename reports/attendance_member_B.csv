@@ -1,0 +1,8 @@
+name,date,time,confidence,model
+mixkit-52184-video-52184-hd-ready,2026-10-28,12:54:24,1.0,"kNN (k=3, cosine)"
+mixkit-52195-video-52195-hd-ready,2026-10-28,12:54:24,1.0,"kNN (k=3, cosine)"
+mixkit-52197-video-52197-hd-ready,2026-10-28,12:54:24,1.0,"kNN (k=3, cosine)"
+mixkit-a-young-woman-wearing-elegant-earings-immersed-in-a-conversation-51534-hd-ready,2026-10-28,12:54:25,1.0,"kNN (k=3, cosine)"
+mixkit-face-of-a-vlogger-speaking-to-the-camera-41290-hd-ready,2026-10-28,12:54:25,1.0,"kNN (k=3, cosine)"
+mixkit-girl-talking-on-the-phone-while-walking-17468-hd-ready,2026-10-28,12:54:25,1.0,"kNN (k=3, cosine)"
+mixkit-portrait-of-an-influencer-talking-to-the-camera-42323-hd-ready,2026-10-28,12:54:26,1.0,"kNN (k=3, cosine)"

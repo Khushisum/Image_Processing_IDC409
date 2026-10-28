@@ -1,0 +1,11 @@
+test,group,frames,detect_rate,accuracy,FRR_reject,misID,end_to_end,FAR_unseen
+light,normal,450,0.929,0.995,0.005,0.0,0.924,0.0
+light,dim,450,0.833,0.997,0.003,0.0,0.831,0.0
+light,left_lit,450,0.929,0.995,0.002,0.002,0.924,0.0
+light,right_lit,450,0.909,1.0,0.0,0.0,0.909,0.0
+distance,normal,450,0.929,0.995,0.005,0.0,0.924,0.0
+distance,far,450,0.936,0.998,0.002,0.0,0.933,0.0
+distance,very_far,450,0.909,0.988,0.012,0.0,0.898,0.0
+angle,most frontal,140,1.0,1.0,0.0,0.0,1.0,0.0
+angle,middle,139,1.0,1.0,0.0,0.0,1.0,0.0
+angle,most turned,139,1.0,0.986,0.014,0.0,0.986,0.0

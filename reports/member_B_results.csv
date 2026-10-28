@@ -1,0 +1,34 @@
+member,model,test,group,FAR_unseen,family,frames,detect_rate,accuracy,FRR_reject,misID,end_to_end
+B,"kNN (k=3, cosine)",overall,normal,0.1871,ML,450,0.9289,1.0,0.0,0.0,0.9289
+B,Logistic Regression (softmax),overall,normal,0.0,ML,450,0.9289,0.9952,0.0048,0.0,0.9244
+B,Cosine baseline,overall,normal,0.0,baseline,450,0.9289,0.9952,0.0048,0.0,0.9244
+B,"kNN (k=3, cosine)",light,normal,0.1871,ML,450,0.9289,1.0,0.0,0.0,0.9289
+B,"kNN (k=3, cosine)",light,dim,0.1871,ML,450,0.8333,0.9973,0.0027,0.0,0.8311
+B,"kNN (k=3, cosine)",light,left_lit,0.1871,ML,450,0.9289,0.9976,0.0,0.0024,0.9267
+B,"kNN (k=3, cosine)",light,right_lit,0.1871,ML,450,0.9089,1.0,0.0,0.0,0.9089
+B,Logistic Regression (softmax),light,normal,0.0,ML,450,0.9289,0.9952,0.0048,0.0,0.9244
+B,Logistic Regression (softmax),light,dim,0.0,ML,450,0.8333,0.984,0.016,0.0,0.82
+B,Logistic Regression (softmax),light,left_lit,0.0,ML,450,0.9289,0.9976,0.0024,0.0,0.9267
+B,Logistic Regression (softmax),light,right_lit,0.0,ML,450,0.9089,0.9976,0.0024,0.0,0.9067
+B,Cosine baseline,light,normal,0.0,baseline,450,0.9289,0.9952,0.0048,0.0,0.9244
+B,Cosine baseline,light,dim,0.0,baseline,450,0.8333,0.9973,0.0027,0.0,0.8311
+B,Cosine baseline,light,left_lit,0.0,baseline,450,0.9289,0.9952,0.0024,0.0024,0.9244
+B,Cosine baseline,light,right_lit,0.0,baseline,450,0.9089,1.0,0.0,0.0,0.9089
+B,"kNN (k=3, cosine)",distance,normal,0.1871,ML,450,0.9289,1.0,0.0,0.0,0.9289
+B,"kNN (k=3, cosine)",distance,far,0.1871,ML,450,0.9356,1.0,0.0,0.0,0.9356
+B,"kNN (k=3, cosine)",distance,very_far,0.1871,ML,450,0.9089,0.9878,0.0049,0.0073,0.8978
+B,Logistic Regression (softmax),distance,normal,0.0,ML,450,0.9289,0.9952,0.0048,0.0,0.9244
+B,Logistic Regression (softmax),distance,far,0.0,ML,450,0.9356,0.9929,0.0071,0.0,0.9289
+B,Logistic Regression (softmax),distance,very_far,0.0,ML,450,0.9089,0.9584,0.0416,0.0,0.8711
+B,Cosine baseline,distance,normal,0.0,baseline,450,0.9289,0.9952,0.0048,0.0,0.9244
+B,Cosine baseline,distance,far,0.0,baseline,450,0.9356,0.9976,0.0024,0.0,0.9333
+B,Cosine baseline,distance,very_far,0.0,baseline,450,0.9089,0.9878,0.0122,0.0,0.8978
+B,"kNN (k=3, cosine)",angle,most frontal,0.1871,ML,140,1.0,1.0,0.0,0.0,1.0
+B,"kNN (k=3, cosine)",angle,middle,0.1871,ML,139,1.0,1.0,0.0,0.0,1.0
+B,"kNN (k=3, cosine)",angle,most turned,0.1871,ML,139,1.0,1.0,0.0,0.0,1.0
+B,Logistic Regression (softmax),angle,most frontal,0.0,ML,140,1.0,1.0,0.0,0.0,1.0
+B,Logistic Regression (softmax),angle,middle,0.0,ML,139,1.0,1.0,0.0,0.0,1.0
+B,Logistic Regression (softmax),angle,most turned,0.0,ML,139,1.0,0.9856,0.0144,0.0,0.9856
+B,Cosine baseline,angle,most frontal,0.0,baseline,140,1.0,1.0,0.0,0.0,1.0
+B,Cosine baseline,angle,middle,0.0,baseline,139,1.0,1.0,0.0,0.0,1.0
+B,Cosine baseline,angle,most turned,0.0,baseline,139,1.0,0.9856,0.0144,0.0,0.9856
