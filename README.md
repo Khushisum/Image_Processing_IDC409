@@ -47,3 +47,41 @@ Needs OpenCV 4.8 or later. `requirements.txt` lists the exact versions the team 
 ## Data (not included in this repository)
 
 `data/` is git-ignored, so it is never uploaded. Create it locally:
+
+
+
+Sources used (public data only, no real student photos):
+- Mixkit free-licence stock video clips (7 clips, one person each)
+- Wikimedia Commons openly licensed photos (licence and author logged in `docs/data_sources.csv`)
+- [Name, source and licence of the face-photo dataset used for the 59 impostor people]
+
+See `docs/PRIVACY_AND_DATA_HANDLING.md` for the data-handling rules.
+
+## Results (7 enrolled people, 450 test frames per condition)
+
+Conditions dim, left-lit, right-lit, far, very far and blur are **simulated**. Angle uses the natural head movement in the clips.
+
+| Model | Mean end-to-end | False accept rate (449 unseen faces) |
+|---|---|---|
+| Cosine baseline (threshold 0.363) | 0.932 | 0.000 |
+| Logistic Regression (softmax) | 0.928 | 0.000 |
+| kNN (k=3, cosine) | 0.935 | 0.187 |
+
+Findings:
+- Once a face is detected, recognition is almost perfect (accuracy ≥ 0.96 in every condition for all models). The main loss is **face detection**, which drops to about 0.83 in dim light.
+- Logistic Regression ties the cosine baseline and is weaker at "very far" (accuracy 0.958 against 0.988).
+- kNN is accurate but unsafe for attendance. Its confidence reflects neighbour agreement, not closeness, so raising `TAU` only cuts false accepts from 18.7% to 8.2%.
+- In the attendance demo, all 7 students were marked once and the unseen stranger went to the review file.
+
+## Limitations
+
+- Only 7 people, one clip each. Frames within a clip are near-duplicates, so scores are optimistic.
+- Impostor faces are photos, while enrolled faces are video frames, so the false accept rate is only an estimate.
+- Light, distance and blur are simulated. Real dim, far and side-angle recordings of consenting people are still needed.
+- The threshold was chosen on the same test data.
+- No liveness / photo-spoof detection.
+- Timestamps use the system clock (UTC on the development machine).
+
+## Reproduce the results
+
+Run notebooks 01 to 04 in order. Outputs: `reports/baseline_cosine_results.csv`, `reports/member_B_results.csv`, `reports/attendance_member_B.csv`, `reports/needs_review_member_B.csv`.
