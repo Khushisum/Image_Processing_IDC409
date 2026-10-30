@@ -25,6 +25,7 @@ frame → face detection (OpenCV YuNet) → pretrained CNN embedding (OpenCV SFa
 | `src/attendance.py` | `AttendanceLog`: attendance CSV and review file |
 | `reports/` | Small result tables (CSV) |
 | `docs/` | Data sources log and privacy / data-handling note |
+| `src/liveness.py` | random blink / head-turn challenge / screen artifact checks |
 
 ## Notebooks (run in this order)
 
