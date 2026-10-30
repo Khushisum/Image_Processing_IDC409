@@ -71,17 +71,15 @@ Findings:
 - Once a face is detected, recognition is almost perfect (accuracy ≥ 0.96 in every condition for all models). The main loss is **face detection**, which drops to about 0.83 in dim light.
 - Logistic Regression ties the cosine baseline and is weaker at "very far" (accuracy 0.958 against 0.988).
 - kNN is accurate but unsafe for attendance. Its confidence reflects neighbour agreement, not closeness, so raising `TAU` only cuts false accepts from 18.7% to 8.2%.
-- In the attendance demo, all 7 students were marked once and the unseen stranger went to the review file.
-
-## Limitations
+- In the attendance demo, all 7 students were marked once, and the unseen stranger went to the review file.
 
 ## Limitations
 
 - Only 7 people, one clip each. Frames within a clip are near-duplicates, so scores are optimistic.
 - Impostor faces are photos, while enrolled faces are video frames, so the false accept rate is only an estimate.
-- Light, distance and blur are simulated. Real dim, far and side-angle recordings of consenting people are still needed.
+- Light, distance, and blur are simulated. Real dim, far, and side-angle recordings of consenting people are still needed.
 - The threshold was chosen on the same test data.
 - Timestamps use the system clock (UTC on the development machine).
 - A video replay of the person blinking and turning is the hardest attack. The random challenge order makes it harder, but a long enough recording could pass. We report the measured rate and do not claim it is impossible.
 - The glare and moire limits (`GLARE_MAX`, `MOIRE_MAX` in `src/liveness.py`) were set on test images; they need tuning for each webcam and room.
-- Live results come from one laptop, one room and a few people.
+- Live results come from one laptop, one room, and a few people.
