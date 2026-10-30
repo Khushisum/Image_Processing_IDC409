@@ -81,7 +81,3 @@ Findings:
 - The threshold was chosen on the same test data.
 - No liveness / photo-spoof detection.
 - Timestamps use the system clock (UTC on the development machine).
-
-## Reproduce the results
-
-Run notebooks 01 to 04 in order. Outputs: `reports/baseline_cosine_results.csv`, `reports/member_B_results.csv`, `reports/attendance_member_B.csv`, `reports/needs_review_member_B.csv`.
