@@ -32,7 +32,7 @@ frame → face detection (OpenCV YuNet) → pretrained CNN embedding (OpenCV SFa
 
 1. `01_detection_embedding.ipynb`: downloads the pretrained models and extracts face embeddings.
 2. `02_licensed_data_video_recognition.ipynb`: logs data provenance, processes video frames, and gives a first FAR/FRR test.
-3. `03_shared_baseline_conditions.ipynb`: the shared data split and the training-free cosine-similarity baseline, tested under light, distance and angle.
+3. `03_shared_baseline_conditions.ipynb`: the shared data split and the training-free cosine-similarity baseline, tested under light, distance, and angle.
 4. `04_member_B_knn_logreg.ipynb`: kNN and Logistic Regression compared with the baseline, the unknown-face extension, and the attendance CSV demo.
 5. `05_liveness_live_attendance.ipynb`: explains the liveness check and turns the live-run logs into the results table.
 
@@ -40,7 +40,7 @@ frame → face detection (OpenCV YuNet) → pretrained CNN embedding (OpenCV SFa
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+# Windows: .venv\Scripts\activate;    macOS/Linux: source .venv/bin/activate
 pip install opencv-python-headless numpy pandas scikit-learn matplotlib requests pillow notebook ipykernel
 jupyter notebook
 ```
@@ -53,7 +53,7 @@ Needs OpenCV 4.8 or later. `requirements.txt` lists the exact versions the team 
 
 data/
 models/ yunet.onnx, sface.onnx (downloaded by notebook 01)
-test_faces/ one folder per person, with .jpg/.png photos (impostor / practice faces)
+test_faces/: one folder per person, with .jpg/.png photos (impostor/practice faces)
 test_videos/ one clip per person: name.mp4 (real-condition clips: name__dim.mp4, name__far.mp4, name__side.mp4)
 
 
@@ -66,7 +66,7 @@ See `docs/PRIVACY_AND_DATA_HANDLING.md` for the data-handling rules.
 
 ## Results (7 enrolled people, 450 test frames per condition)
 
-Conditions dim, left-lit, right-lit, far, very far and blur are **simulated**. Angle uses the natural head movement in the clips.
+Conditions dim, left-lit, right-lit, far, very far, and blur are **simulated**. Angle uses the natural head movement in the clips.
 
 | Model | Mean end-to-end | False accept rate (449 unseen faces) |
 |---|---|---|
@@ -76,11 +76,11 @@ Conditions dim, left-lit, right-lit, far, very far and blur are **simulated**. A
 
 ## Liveness check and live attendance (Step 5)
 
-Before attendance is written, the person must show they are physically present. A photo or a screen should not pass.
+Before attendance is recorded, the person must show they are physically present. A photo or a screen should not pass.
 
 **How the check works.** All three checks must pass:
 1. **Random challenge:** two steps in random order, `BLINK TWICE` and `TURN HEAD LEFT/RIGHT`. A photo cannot respond.
-2. **Screen / print artefacts:** the face crop is checked for glare (many saturated pixels) and moire (a regular grid pattern from phone-screen pixels).
+2. **Screen/print artefacts:** the face crop is checked for glare (many saturated pixels) and moire (a regular grid pattern from phone-screen pixels).
 3. **Stable identity:** the recognised person must stay the same during the challenge. If it changes, the attempt restarts.
 
 Only people who pass are written to `reports/attendance_live.csv` (name, date, time, confidence, model; once per day). Photo or video attempts and unknown faces go to `reports/needs_review_live.csv` for the teacher to check.
@@ -111,15 +111,6 @@ Each attempt is logged to `reports/liveness_trials.csv` with its scenario label.
 ### Results
 
 For `real`, the pass rate is how often a genuine person is accepted (higher is better). For each attack, it is how often a fake is accepted (closer to 0 is better).
-
-| Scenario | Attempts | Pass rate |
-|---|---|---|
-| real | [ ] | [ ] |
-| phone_photo | [ ] | [ ] |
-| printed_photo | [ ] | [ ] |
-| video_replay | [ ] | [ ] |
-
-Fill the table from `reports/liveness_summary.csv`.
 
 Findings:
 - Once a face is detected, recognition is almost perfect (accuracy ≥ 0.96 in every condition for all models). The main loss is **face detection**, which drops to about 0.83 in dim light.
