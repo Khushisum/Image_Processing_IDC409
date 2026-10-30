@@ -3,7 +3,7 @@
 Recognise known faces in classroom images or video and write attendance (name, date, time) to a CSV file.
 Course project for IDC409, Project 7 (Image Processing).
 
-**Team:** [Member A], [Member B], [Member C]
+**Team:** [Khushi Kumari], [Archit Gandhi], [Chetna Gautam]
 
 ## How it works
 
